@@ -1,6 +1,6 @@
 {
-  "name": "家庭账单",
-  "short_name": "家庭账单",
+  "name": "安稳账",
+  "short_name": "安稳账",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0d1117",

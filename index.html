@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0d1117" />
-    <meta name="description" content="家庭账单 · 一家人共同管理的一份账" />
+    <meta name="description" content="安稳账 · 一家人共同管理的一份账" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <title>家庭账单</title>
+    <title>安稳账</title>
     <script>
       (function () {
         try {
@@ -149,9 +149,9 @@ ${x}`}class kt extends Error{constructor({message:t,code:r,cause:a,name:n}){var 
       <button class="btn primary block" data-act="rescue-unbind">解绑并重新登录</button>
       <button class="btn ghost block" data-act="auth-login">返回登录</button>`);const s=((i=g.ota)==null?void 0:i.version)||"v2.6";return`<div class="auth-bg">
     <span class="auth-corner auth-corner-l">${F(s)}</span>
-    <span class="auth-corner auth-corner-r">家庭账本</span>
+    <span class="auth-corner auth-corner-r">安稳账</span>
     <div class="auth-card">
-      <div class="brand"><div class="logo">账</div><div><h1>家庭账单</h1><span>安安稳稳一家人</span></div></div>
+      <div class="brand"><div class="logo">账</div><div><h1>安稳账</h1><span>安安稳稳一家人</span></div></div>
       ${n}
       ${r==="login"?a:""}
       ${r==="register"?a:""}
@@ -168,7 +168,7 @@ ${x}`}class kt extends Error{constructor({message:t,code:r,cause:a,name:n}){var 
         <div class="detail-col-foot">点不同日期，查看当天要还的每一笔</div>
       </div></aside>`:"";if(e.innerHTML=`<div class="app layout-${i}">
     <aside class="nav-rail">
-      <div class="rail-brand"><span class="rail-logo">家</span><span class="rail-name">家庭账单</span></div>
+      <div class="rail-brand"><span class="rail-logo">安</span><span class="rail-name">安稳账</span></div>
       <nav class="rail-nav">${o}</nav>
       <button class="rail-foot" data-act="sub-household" title="家庭资料">${Yc(30)}<span class="rail-user">${g.demo?"演示模式":g.householdName||"我的家"}</span></button>
     </aside>
@@ -820,11 +820,11 @@ ${x}`}class kt extends Error{constructor({message:t,code:r,cause:a,name:n}){var 
         <button class="btn ghost" data-act="sub-devices">已登录设备</button>
         <button class="btn ghost danger-text" data-act="${g.demo?"demo-exit":"logout"}">${g.demo?"退出演示":"退出登录"}</button>
       </div>
-      <div class="drawer-foot">家庭账单</div>
+      <div class="drawer-foot">安稳账</div>
     </div>
   </aside>`}function mw(){return`<div class="page-inner">${Ft("声明和关于")}
     <div class="section-title">这是什么</div>
-    <p class="hint">「家庭账单」是一家人共同管理信用卡、贷款还款的账本，重点是<b>哪天还多少、欠多少、手里够不够还</b>。不做消费流水、不改收支。</p>
+    <p class="hint">「安稳账」是一家人共同管理信用卡、贷款还款的账本，重点是<b>哪天还多少、欠多少、手里够不够还</b>。不做消费流水、不改收支。</p>
     <div class="section-title">数据存在哪</div>
     <p class="hint">账本数据保存在云端，按家庭隔离，家人的设备之间实时同步。换手机、换设备登录同一账号，数据都在。</p>
     <div class="section-title">安全约定</div>
@@ -858,7 +858,7 @@ ${x}`}class kt extends Error{constructor({message:t,code:r,cause:a,name:n}){var 
       <button class="list-row drawer-set-row" data-act="sub-devices"><div><b>已登录设备</b><div class="muted">解绑不用的设备 · 全家最多 9 台</div></div><span class="tile-arrow">›</span></button>
     </div>
   </div>`}async function xw(){if(!Et("保存资料"))return;const e=ee("#setName").value.trim(),t=ee("#setPwd").value;if(e){const{error:r}=await ye.rpc("update_my_display_name",{p_name:e});if(r){Q(r.message,"error");return}}if(t){if(t.length<6){Q("密码至少 6 位","error");return}const{error:r}=await ye.auth.updateUser({password:t});if(r){Q(r.message,"error");return}}Q("资料已保存"),await xt()}async function _w(){const e=await Qa(()=>Promise.resolve().then(()=>IO),void 0,import.meta.url),t=e.utils.book_new(),r=(a,n)=>e.utils.book_append_sheet(t,e.utils.json_to_sheet(n||[]),a);r("信用卡",g.data.cards),r("贷款",g.data.loans),r("还款记录",g.data.payments),r("账单",[]),r("家庭资金",g.data.funds?[g.data.funds]:[]),r("待确认事项",g.data.questions),r("操作留痕",g.data.changeLog),r("储蓄卡余额",(g.data.debitCards||[]).map(a=>({...a,扣款信用卡:Object.entries(g.repaySource||{}).filter(([,n])=>n===a.id).map(([n])=>{var s;return((s=g.data.cards.find(i=>i.id===n))==null?void 0:s.name)||n}).join("、")}))),e.writeFile(t,`${(g.householdName||"家庭账单").replace(/[\\/:*?"<>|]/g,"")}备份-${Rr(new Date)}.xlsx`),Q("备份已导出")}document.addEventListener("click",async e=>{var a,n,s,i,o;const t=e.target.closest("[data-act]");if(!t){(a=e.target.classList)!=null&&a.contains("modal-wrap")&&St();return}const r=t.dataset.act;try{switch(r){case"set-layout":g.ui.layout=t.dataset.layout||"phone";try{localStorage.setItem("familyBillLayout",g.ui.layout)}catch{}ae();break;case"tab":g.tab=t.dataset.tab,t.dataset.sub?g.ui.moreSub=t.dataset.sub:g.tab!=="more"&&(g.ui.moreSub=null),g.ui.drawer=!1,ae();break;case"drawer-open":g.ui.drawer=!0,ae();break;case"drawer-close":g.ui.drawer=!1,ae();break;case"view-member":g.ui.viewMember=t.dataset.name||"",g.ui.drawer=!1,g.ui.moreSub==="member"&&(g.tab="today",g.ui.moreSub=null),ae();break;case"view-reset":g.ui.viewMember="",ae();break;case"filter-toggle":g.ui.filterOpen=!g.ui.filterOpen,ae();break;case"filter-close":g.ui.filterOpen=!1,ae();break;case"calview-toggle":{const c=t.dataset.key;c in g.ui.calView&&(g.ui.calView[c]=!g.ui.calView[c],Qu(),ae());break}case"calview-week":g.ui.calView.weekStart=t.dataset.val==="sun"?"sun":"mon",Qu(),ae();break;case"alert-dismiss":wf(t.dataset.type,!1);break;case"alert-mute":yx(t.dataset.type);break;case"alert-unmute":{delete g.alertMute[t.dataset.type],Jc(),_o(),ae(),Q("提醒已恢复");break}case"go-mail":g.tab="more",g.ui.moreSub="mail",ae();break;case"go-inbox":g.tab="more",g.ui.moreSub="inbox",ae();break;case"go-calendar":g.tab="today",ae();break;case"go-cards":g.tab="cards",ae();break;case"auth-register":g.authMode="register",ae();break;case"auth-login":g.authMode="login",ae();break;case"demo-enter":bf();break;case"demo-exit":Cx();break;case"do-login":await yf();break;case"do-register":await Nx();break;case"rescue-unbind":await Lx();break;case"close-modal":St();break;case"cal-prev":g.ui.calMonth=new Date(g.ui.calMonth.getFullYear(),g.ui.calMonth.getMonth()-1,1),ae();break;case"cal-next":g.ui.calMonth=new Date(g.ui.calMonth.getFullYear(),g.ui.calMonth.getMonth()+1,1),ae();break;case"cal-today":{const c=new Date;g.ui.calMonth=new Date(c.getFullYear(),c.getMonth(),1),g.ui.calSelected=Rr(c),ae();break}case"cal-day":g.ui.calSelected=g.ui.calSelected===t.dataset.date?null:t.dataset.date,ae();break;case"add-card":s0();break;case"card-detail":{const c=g.data.cards.find(l=>l.id===t.dataset.id);c&&Tf(c);break}case"save-card":await Af(t.dataset.id);break;case"card-mode":sf(t.dataset.mode),ae();break;case"ledger-add":s0();break;case"ledger-csv":e_();break;case"ledger-template":a_();break;case"ledger-import":n_();break;case"ledger-confirm":await Qx();break;case"ledger-discard":Yx();break;case"ledger-filter-toggle":g.ui.ledgerView.filterOpen=!g.ui.ledgerView.filterOpen,ae();break;case"table-fullscreen":await Ew();break;case"ledger-sort-dir":g.ui.ledgerView.dir=t.dataset.dir==="desc"?"desc":"asc",ae();break;case"ledger-sort":{const c=t.dataset.key,l=g.ui.ledgerView;l.dir=l.sortKey===c&&l.dir==="asc"?"desc":"asc",l.sortKey=c,ae();break}case"ledger-filter-reset":g.ui.ledgerView={q:"",member:"",risk:"",sortKey:"",dir:"asc"},ae();break;case"debt-seg":{const c=Number(t.dataset.i);g.ui.debtSeg=g.ui.debtSeg===c?null:c;const l=ee("#debtDonut");if(l&&g.tab==="debt"){const{segs:u,detail:d}=Df();l.innerHTML=$f(u,d)}else ae();break}case"loan-add":i0(null);break;case"loan-detail":{const c=g.data.loans.find(l=>l.id===t.dataset.id);c&&i0(c.id);break}case"loan-pay":m_(t.dataset.id);break;case"loan-close":o0(t.dataset.id,"结清");break;case"loan-reopen":o0(t.dataset.id,"正常");break;case"pay-add":qx(t.dataset.id);break;case"goto-settings":At("settings");break;case"open-messages":case"go-messages":At("messages");break;case"sub-auto-remind":At("auto-remind");break;case"remind-toggle":{const c=g.reminderConfig||{enabled:!0};await Vo({enabled:c.enabled===!1});break}case"remind-chan":{const c=g.reminderConfig||{},l=Array.isArray(c.channels)?[...c.channels]:[],u=t.dataset.ch,d=l.indexOf(u);d>=0?l.splice(d,1):l.push(u),await Vo({channels:l});break}case"remind-save":{const c=Z((n=ee("#remCardDays"))==null?void 0:n.value)||1,l=Z((s=ee("#remLoanDays"))==null?void 0:s.value)||3,u=(((i=ee("#remEmails"))==null?void 0:i.value)||"").split(/[,，\s]+/).map(d=>d.trim()).filter(Boolean);await Vo({advance_card_days:c,advance_loan_days:l,receive_emails:u});break}case"sub-household":At("household");break;case"rename-household":E_();break;case"sub-member":g.ui.memberName=t.dataset.name||"",At("member");break;case"sub-features":At("features");break;case"sub-alerts":At("alerts");break;case"sub-inbox":At("inbox");break;case"sub-tools":At("tools");break;case"sub-debitcards":At("debitcards");break;case"debit-add":c0(null);break;case"debit-edit":c0(t.dataset.id);break;case"debit-delete":$_(t.dataset.id);break;case"debit-save":D_(t.dataset.id||null);break;case"sub-report":At("report");break;case"sub-weekly":At("weekly");break;case"tool-reconcile":N_();break;case"tool-translate":L_();break;case"tool-relay":M_();break;case"report-checkup":U_();break;case"report-onepage":H_();break;case"ai-config":Nf();break;case"ai-analyze":await j_();break;case"ai-save":{const c=l0();if(!c.endpoint||!c.model||!c.apiKey){Q("接口地址、模型名、Key 都要填","error");break}Zu(c),St(),Q("AI 配置已保存到本机"),ae();break}case"ai-test":{const c=l0();if(!c.endpoint||!c.model||!c.apiKey){Q("先填完整接口/模型/Key","error");break}Zu(c),Q("已保存，正在测试…");const{data:l,error:u}=await ye.functions.invoke("ai-chat",{body:{endpoint:c.endpoint,apiKey:c.apiKey,model:c.model,prompt:"回复“连接成功”三个字即可。"}});u||l!=null&&l.error?Q("连接失败："+((u==null?void 0:u.message)||(l==null?void 0:l.error)||"未知"),"error"):Q("连接成功："+((l==null?void 0:l.answer)||"OK").slice(0,20));break}case"toggle-feature":wx(t.dataset.key);break;case"sub-recycle":At("recycle");break;case"sub-about":At("about");break;case"auth-about":gt("声明与关于",`<div class="about-modal">
-        <p><b>家庭账单</b>是一家人共同管理信用卡、贷款还款的账本，重点是「哪天还多少、欠多少、手里够不够还」。</p>
+        <p><b>安稳账</b>是一家人共同管理信用卡、贷款还款的账本，重点是「哪天还多少、欠多少、手里够不够还」。</p>
         <p>账本数据保存在云端，按家庭隔离，家人设备之间实时同步；换设备登录同一账号数据都在。</p>
         <p>只保存卡号尾号 4 位，不保存完整卡号与 CVV。所有金额、免息期、够不够还均为估算提示，以银行正式账单为准。</p>
         <p class="muted">当前版本 ${F(((o=g.ota)==null?void 0:o.version)||"v2.6")}</p>
@@ -973,7 +973,7 @@ ${x}`}class kt extends Error{constructor({message:t,code:r,cause:a,name:n}){var 
   <body>
     <div id="app-root">
       <div style="max-width:30rem;margin:12vh auto;padding:1.5rem;border:1px solid #30363d;border-radius:14px;background:#161b22;color:#c9d1d9;font:14px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
-        <div style="font-size:18px;font-weight:600;margin-bottom:.6rem">家庭账单 · 正在加载</div>
+        <div style="font-size:18px;font-weight:600;margin-bottom:.6rem">安稳账 · 正在加载</div>
         <div style="color:#8b949e">如果一直停在这里，说明你是直接双击打开了本文件。这个项目需要通过本地服务访问：在项目目录执行 <code style="background:#21262d;padding:2px 6px;border-radius:5px">npm run dev</code>，然后打开终端显示的地址（或演示地址 <code style="background:#21262d;padding:2px 6px;border-radius:5px">?demo=1</code>）。</div>
       </div>
     </div>
