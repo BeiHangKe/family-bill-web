@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="description" content="家庭账单 · 一家人共同管理的一份账" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>家庭账单</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-CJ9K8HZq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSxIID7N.css">
+  </head>
+  <body>
+    <div id="app-root">
+      <div style="max-width:30rem;margin:12vh auto;padding:1.5rem;border:1px solid #30363d;border-radius:14px;background:#161b22;color:#c9d1d9;font:14px/1.7 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif">
+        <div style="font-size:18px;font-weight:600;margin-bottom:.6rem">家庭账单 · 正在加载</div>
+        <div style="color:#8b949e">如果一直停在这里，说明你是直接双击打开了本文件。这个项目需要通过本地服务访问：在项目目录执行 <code style="background:#21262d;padding:2px 6px;border-radius:5px">npm run dev</code>，然后打开终端显示的地址（或演示地址 <code style="background:#21262d;padding:2px 6px;border-radius:5px">?demo=1</code>）。</div>
+      </div>
+    </div>
+  </body>
+</html>
