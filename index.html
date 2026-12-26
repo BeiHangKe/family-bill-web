@@ -953,6 +953,22 @@ ${P(t.content)}`).join(`
       </div>
     </div>
     <script>
+      // 启动期错误可视化：真机 WebView 里若脚本解析/执行失败，
+      // 把错误摘要直接显示在启动页，避免"一直转圈但看不到任何线索"。
+      (function () {
+        function record(msg) {
+          var text = String(msg || '未知脚本错误').slice(0, 160);
+          window.__bootError = text;
+          var tip = document.querySelector('.boot-tip');
+          if (tip && document.querySelector('.boot-shell')) tip.textContent = '启动异常：' + text;
+        }
+        window.addEventListener('error', function (e) { record(e.message || e.type); });
+        window.addEventListener('unhandledrejection', function (e) {
+          record((e.reason && e.reason.message) || e.reason || '异步任务失败');
+        });
+      })();
+    </script>
+    <script>
       // 自愈：若因缓存/弱网导致 JS 没跑起来，8 秒后仍停在启动占位符时，
       // 自动带时间戳强制刷新一次；若刷新后仍进不去，给出可见的重试入口，不再无限转圈。
       (function () {
@@ -971,7 +987,9 @@ ${P(t.content)}`).join(`
               return;
             }
             var tip = document.querySelector('.boot-tip');
-            if (tip) tip.textContent = '加载有点慢或遇到问题，请检查网络后重试';
+            if (tip) tip.textContent = window.__bootError
+              ? '启动异常：' + window.__bootError
+              : '加载有点慢或遇到问题，请检查网络后重试';
             var box = document.querySelector('.boot-shell');
             if (!box || box.querySelector('.boot-rescue')) return;
             var bar = document.createElement('div');
