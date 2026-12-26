@@ -1314,6 +1314,22 @@ ${O(t.content)}`).join(`
     return out;
   };
 
+  // 登录防卡死：弱网下 Supabase RPC 可能无限挂起，25 秒后提示并恢复按钮
+  const wbOrigTf = Tf;
+  Tf = function () {
+    let timer = null;
+    const guard = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        const btn = document.querySelector('[data-act="do-login"]');
+        if (btn) Yi(btn, false);
+        reject(new Error('登录超时，请检查网络后重试（也可先用演示模式查看）'));
+      }, 25000);
+    });
+    return Promise.race([wbOrigTf.apply(this, arguments), guard])
+      .catch(err => { X((err && err.message) || '登录失败，请重试', 'error'); })
+      .finally(() => clearTimeout(timer));
+  };
+
   // 首屏已渲染完毕，主动重渲染一次以应用新版日历
   re();
 })();
